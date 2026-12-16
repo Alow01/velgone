@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.env
+__pycache__/
+*.pyc
+# les vraies données sont produites par le serveur et publiées avec le site
+# (branche gh-pages) ; pour développer : python tools/make_sample_data.py
+public/data/
