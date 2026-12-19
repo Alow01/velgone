@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vel’Gone · Les Vélo’v de Lyon, minute par minute</title>
+<meta name="description" content="Des millions de trajets Vélo’v reconstruits minute par minute : une journée de Lyon rejouée sur la carte, les histoires de la ville, le palmarès et la fiche de chaque station.">
+<meta name="theme-color" content="#0B0D14">
+<meta property="og:title" content="Vel’Gone">
+<meta property="og:description" content="Des millions de trajets Vélo’v reconstruits minute par minute : une journée de Lyon rejouée sur la carte, les histoires de la ville, le palmarès et la fiche de chaque station.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0D14'/%3E%3Ccircle cx='10' cy='20' r='5' fill='none' stroke='%23E30613' stroke-width='2.4'/%3E%3Ccircle cx='22' cy='20' r='5' fill='none' stroke='%2300A859' stroke-width='2.4'/%3E%3Cpath d='M10 20l5-8h5l2 8' fill='none' stroke='%23FFB81C' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/main-DjUzKunw.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/basemap-Bshh0xSB.js">
+  <link rel="stylesheet" crossorigin href="./assets/basemap-BElIKJdB.css">
+</head>
+<body>
+<a class="sr-only" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Vel’Gone, accueil"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Vel’Gone</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#carte">La carte</a>
+      <a href="#chiffres">Les chiffres</a>
+      <a href="#histoires">Les histoires</a>
+      <a href="#palmares">Le palmarès</a>
+      <a href="station.html" class="nav-cta">Ma station</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero" id="carte" aria-labelledby="titre">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow" id="hero-eyebrow">Une journée rejouée en 48 secondes</p>
+        <h1 class="h-display" id="titre"><span id="hero-count">61 000</span> trajets<br>par jour.<br><em>Regarde Lyon rouler.</em></h1>
+        <p class="lede">Chaque point est un vrai trajet Vélo’v, d’une station à l’autre. Mets en pause, rembobine, zoome sur ton quartier.</p>
+        <div class="clock-row">
+          <div><div class="label">Heure</div><div class="value" id="clock">07 h 15</div></div>
+          <div><div class="label">Trajets depuis minuit</div><div class="value gold" id="counter">0</div></div>
+        </div>
+        <p class="phase" id="phase" aria-live="off"></p>
+      </div>
+      <div class="hero-map">
+        <div class="map-box" id="map-box" role="region" aria-label="Carte de Lyon : les trajets Vélo'v d'une journée réelle, rejoués en accéléré">
+          <span class="map-day" id="map-day"><span id="map-date"></span><span class="sep">·</span><b id="map-clock"></b><span class="sep sep2">·</span><span id="map-count"></span></span>
+          <div class="map-legend" id="map-legend">
+            <span><i class="dot" style="background: var(--green)"></i>Électrique</span>
+            <span><i class="dot" style="background: var(--red)"></i>Mécanique</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn-icon" id="play" type="button" aria-label="Mettre la journée en pause"></button>
+          <label class="speed" title="Vitesse de lecture">
+            <span class="sr-only">Vitesse de lecture</span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 13a7 7 0 1 1 14 0"/><path d="M12 13l3-4"/></svg>
+            <select id="speed">
+              <option value="0.1" selected>×0,1</option>
+              <option value="0.25">×0,25</option>
+              <option value="0.5">×0,5</option>
+              <option value="1">×1</option>
+              <option value="2">×2</option>
+              <option value="4">×4</option>
+            </select>
+          </label>
+          <div class="timeline">
+            <div class="timeline-profile" id="timeline-profile"></div>
+            <label class="sr-only" for="time">Heure de la journée</label>
+            <input class="range" id="time" type="range" min="0" max="1439" step="1" value="435">
+            <div class="timeline-ticks" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+          </div>
+        </div>
+        <div class="controls controls-2">
+          <div class="seg" role="group" aria-label="Façon de regarder la carte">
+            <button type="button" data-mode="trips" aria-pressed="true">Trajets</button>
+            <button type="button" data-mode="flux" aria-pressed="false">Grands flux</button>
+            <button type="button" data-mode="heat" aria-pressed="false">Chaleur</button>
+          </div>
+          <p class="note mode-help" id="mode-help"></p>
+        </div>
+        <p class="note" id="route-note" hidden>Les trajets sont dessinés en arc d’une station à l’autre : le tracé par les rues arrive bientôt.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="skyline"></div>
+  <section class="band" id="chiffres" aria-label="Les chiffres"></section>
+  <div id="histoires"></div>
+  <section class="palmares" id="palmares" aria-labelledby="titre-palmares"></section>
+
+  <section class="wrap" style="padding-top: 72px; padding-bottom: 32px">
+    <div class="teaser">
+      <div class="teaser-ico" aria-hidden="true"></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px; flex: 1 1 320px">
+        <p class="eyebrow" style="color: var(--red-text)">Enquête en cours</p>
+        <h2 class="h-section" style="font-size: 36px">Le camion <em style="color: var(--text)">invisible</em></h2>
+        <p style="margin: 0; color: var(--text-2)">Chaque soir vers 21 h, des vélos apparaissent par dizaines dans certaines stations, sans qu’aucun trajet n’y mène. On suit leur piste.</p>
+      </div>
+      <span class="serif it muted" style="font-size: 22px">Bientôt</span>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom: 72px">
+    <div class="cta">
+      <div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 320px">
+        <h2>Et ta station, <span class="it">elle vit comment ?</span></h2>
+        <p style="margin: 0; font-size: 17px">Ses heures de pointe, où partent ses vélos, son rang dans Lyon.</p>
+      </div>
+      <a href="station.html" id="cta-link">Trouver ma station →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true"></span><b>Vel’Gone</b><span class="muted">Les Vélo’v de Lyon, minute par minute</span></div>
+    <p id="method">La position de chaque Vélo’v est relevée toutes les minutes, et les trajets sont reconstruits de station à station. Distances à vol d’oiseau. Projet indépendant, non affilié à Vélo’v, JCDecaux ni à la Métropole de Lyon. Fond de carte © OpenStreetMap, OpenFreeMap. Pictogrammes Tabler Icons.</p>
+    <p id="updated"></p>
+  </div>
+</footer>
+</body>
+</html>
